@@ -1,0 +1,29 @@
+[project]
+name = "gaussian-avatars"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Nargizi", email = "ggoge19@freeuni.edu.ge" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "gsplat; sys_platform != 'darwin'",
+    "mpsplat; sys_platform == 'darwin'",
+    "open3d>=0.20.0",
+    "plydata>=0.4.3",
+    "plyfile>=1.1.5",
+    "scipy>=1.16",
+]
+
+[project.scripts]
+gaussian-avatars = "gaussian_avatars:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+mpsplat = { git = "https://github.com/zacsmms/mpsplat.git", marker = "sys_platform == 'darwin'" }
