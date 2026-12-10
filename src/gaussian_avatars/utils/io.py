@@ -2,8 +2,10 @@ import numpy as np
 import torch
 from plyfile import PlyData
 
+from gaussian_avatars.splats import GaussianSplats
 
-def load_ply_to_splats(path: str) -> dict[str, torch.Tensor]:
+
+def load_ply_to_splats(path: str) -> GaussianSplats:
     vertices = PlyData.read(path)["vertex"].data
     n = len(vertices)
 
@@ -25,11 +27,11 @@ def load_ply_to_splats(path: str) -> dict[str, torch.Tensor]:
         else torch.empty(n, 0, 3)
     )
 
-    return {
+    return GaussianSplats(**{
         "means": read_fields(["x", "y", "z"]),
         "scales": read_fields([f"scale_{i}" for i in range(3)]),
         "quats": read_fields([f"rot_{i}" for i in range(4)]),
         "opacities": read_fields(["opacity"]).squeeze(-1),
         "sh0": read_fields([f"f_dc_{i}" for i in range(3)]).unsqueeze(1),
         "shN": shN,
-    }
+    })
