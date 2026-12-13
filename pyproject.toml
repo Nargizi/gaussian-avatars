@@ -16,6 +16,7 @@ dependencies = [
     "plydata>=0.4.3",
     "plyfile>=1.1.5",
     "scipy>=1.16",
+    "scikit-learn>=1.10.0",
 ]
 
 [project.scripts]
