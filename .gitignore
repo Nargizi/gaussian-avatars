@@ -1,5 +1,6 @@
 # Python-generated files
 __pycache__/
+__marimo__/
 *.py[oc]
 build/
 dist/
@@ -8,5 +9,10 @@ wheels/
 
 # Virtual environments
 .venv
-
 .DS_Store
+
+# Experiment outputs
+experiments/*.json
+experiments/*.bin
+experiments/*.glb
+experiments/*.png

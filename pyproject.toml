@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
+    "moge>=2,<3",
     "gsplat; sys_platform != 'darwin'",
     "mpsplat; sys_platform == 'darwin'",
     "open3d>=0.20.0",
@@ -17,6 +18,7 @@ dependencies = [
     "plyfile>=1.1.5",
     "scipy>=1.16",
     "scikit-learn>=1.10.0",
+    "marimo>=0.26.1",
 ]
 
 [project.scripts]
@@ -26,5 +28,10 @@ gaussian-avatars = "gaussian_avatars:main"
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.uv]
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
 [tool.uv.sources]
+# MoGe 3 requires FlexGEMM/Triton, which have no macOS wheels.
+moge = { git = "https://github.com/microsoft/MoGe.git", rev = "925b8ed835a7a9cdb7578ba15c658a0afc969030" }
 mpsplat = { git = "https://github.com/zacsmms/mpsplat.git", marker = "sys_platform == 'darwin'" }
